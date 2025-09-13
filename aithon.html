@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #f0f2f5;
+}
+
+.mood-container {
+    text-align: center;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    color: #333;
+    font-size: 1.8em;
+    margin-bottom: 25px;
+}
+
+.mood-scale {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.mood-option {
+    font-size: 3em;
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out, filter 0.2s ease-in-out;
+}
+
+.mood-option:hover {
+    transform: scale(1.2);
+}
+
+.mood-option.selected {
+    transform: scale(1.4);
+    filter: drop-shadow(0 0 8px #ffd700);
+}
+
+#submitBtn {
+    padding: 12px 25px;
+    font-size: 1.1em;
+    color: #fff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+}
+
+#submitBtn:hover {
+    background-color: #0056b3;
+}
+/* Container for the entire component */
+.thoughts-box {
+    width: 90%;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+/* Title styling */
+.thoughts-box h2 {
+    color: #333;
+    font-size: 1.5em;
+    margin-bottom: 20px;
+}
+
+/* Text area styling */
+#journal-input {
+    width: 100%;
+    height: 150px;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1em;
+    resize: vertical; /* Allows the user to resize it vertically */
+    box-sizing: border-box; /* Ensures padding doesn't affect the width */
+    transition: border-color 0.3s ease-in-out;
+}
+
+#journal-input:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+/* Button styling */
+#submit-thoughts-btn {
+    padding: 12px 25px;
+    font-size: 1em;
+    color: #fff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+}
+
+#submit-thoughts-btn:hover {
+    background-color: #0056b3;
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+h1 {
+    color: #1a1a1a;
+    margin-bottom: 40px;
+}
+
+.chart-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+    justify-content: center;
+}
+
+.chart-card {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+h2 {
+    font-size: 1.5em;
+    color: #555;
+    margin-bottom: 20px;
+}
+    </style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Wellness Check-in</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .mood-container { display: flex; justify-content: space-around; font-size: 3em; margin-bottom: 20px; }
+        .mood-emoji { cursor: pointer; }
+        textarea { width: 100%; height: 150px; padding: 10px; font-size: 1em; }
+        button { padding: 10px 20px; font-size: 1em; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="mood-container">
+        <h1>How are you feeling today?</h1>
+        <div class="mood-scale">
+            <span class="mood-option" data-mood="sad" title="Sad">😔</span>
+            <span class="mood-option" data-mood="neutral" title="Neutral">😐</span>
+            <span class="mood-option" data-mood="happy" title="Happy">😊</span>
+            <span class="mood-option" data-mood="excited" title="Excited">🤩</span>
+            <span class="mood-option" data-mood="anxious" title="Anxious">😬</span>
+        </div>
+        <button id="submitBtn">Submit</button>
+    </div><br><br>
+
+    <h2>Tell me more about your day:</h2>
+    <textarea id="journalEntry" placeholder="Write your thoughts here..."></textarea>
+    <button id="submitBtn">Submit Check-in</button>
+    <br><br>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            let selectedMood = null;
+            const emojis = document.querySelectorAll('.mood-emoji');
+            
+            emojis.forEach(emoji => {
+                emoji.addEventListener('click', () => {
+                    emojis.forEach(e => e.style.opacity = '0.5'); // Dim all
+                    emoji.style.opacity = '1'; // Highlight selected
+                    selectedMood = emoji.getAttribute('data-mood');
+                });
+            });
+
+            document.getElementById('submitBtn').addEventListener('click', () => {
+                const journalText = document.getElementById('journalEntry').value;
+                if (selectedMood && journalText) {
+                    // In a real application, you would send this data to a server
+                    console.log('Mood:', selectedMood);
+                    console.log('Journal Entry:', journalText);
+                    alert('Check-in submitted! (Data logged to console)');
+                    // Now, you would call a backend API to perform sentiment analysis
+                } else {
+                    alert('Please select a mood and write something in the journal.');
+                }
+            });
+        });
+    </script>
+    <br><br>
+    <div class="thoughts-box"><br><br><br><br>
+    <h2>Share your thoughts</h2>
+    <textarea id="journal-input" placeholder="What's on your mind today?"></textarea>
+    <button id="submit-thoughts-btn">Submit</button>
+</div><br><br>
+
+    <div class="dashboard-container">
+        <h1>Your Wellness Trends Dashboard</h1>
+        <br><br>
+        <div class="chart-section">
+            <div class="chart-card">
+                <h2>Daily Mood Trend</h2>
+                <canvas id="moodTrendChart">
+                    <textarea id="journalEntry" placeholder="Write your thoughts here..."></textarea>
+    <button id="submitBtn">Submit Check-in</button>
+                </canvas>
+            </div><br><br>
+            
+            <div class="chart-card">
+                <h2>Sentiment Breakdown</h2>
+                <canvas id="sentimentBreakdownChart">
+                    <textarea id="journalEntry" placeholder="Write your thoughts here..."></textarea>
+    <button id="submitBtn">Submit Check-in</button>
+                </canvas>
+            </div><br><br>
+            
+            <div class="chart-card">
+                <h2>Activity & Sleep</h2>
+                <canvas id="activityChart">
+                    <textarea id="journalEntry" placeholder="Write your thoughts here..."></textarea>
+    <button id="submitBtn">Submit Check-in</button>
+                </canvas>
+            </div><br><br>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <header>
+        <div class="logo">Mindful Campus</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="checkin.html">Daily Check-in</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Supporting Student Well-being</h1>
+                <p>Your mental health is our priority. Explore tools, resources, and a community dedicated to helping you thrive.</p>
+                <a href="checkin.html" class="cta-button">Start Your Check-in</a>
+            </div>
+        </section>
+
+        <section class="features" id="features">
+            <h2>Our Key Features</h2>
+            <div class="feature-container">
+                <div class="feature-card">
+                    <h3>Daily Check-ins</h3>
+                    <p>Track your mood and thoughts to understand your wellness trends over time.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Personalized Insights</h3>
+                    <p>Receive insights and recommendations tailored to your specific needs and habits.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Helpful Resources</h3>
+                    <p>Access a curated list of articles, videos, and campus services.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        
+    </footer>
+</body>
+</html>
